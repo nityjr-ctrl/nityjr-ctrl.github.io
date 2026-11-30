@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141b22" />
+    <meta
+      name="description"
+      content="How SutureSight works, how its score is calculated, what it cannot tell you, and what happens to your data."
+    />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="canonical" href="https://nityjr-ctrl.github.io/about.html" />
+    <title>About SutureSight: how it works and its limits</title>
+    <style>
+      @font-face { font-family: Genova; src: url(/fonts/Genova.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: Genova; src: url(/fonts/Genova-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+      @font-face { font-family: "GC Robuto Mono"; src: url(/fonts/GCRobutoMono-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+      :root { --bg: #141b22; --card: #1b242d; --line: rgba(115, 123, 140, 0.3); --text: #fff; --soft: rgba(255, 255, 255, 0.82); --muted: #a3adbf; --accent: #38bdf8; --coral: #ff8a5d; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--soft); font-family: Genova, system-ui, -apple-system, sans-serif; line-height: 1.6; font-size: 1rem; -webkit-font-smoothing: antialiased; }
+      main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      h1 { color: var(--text); font-weight: 500; font-size: 1.7rem; line-height: 1.25; margin: 0 0 0.5rem; }
+      h2 { color: var(--text); font-weight: 500; font-size: 1.15rem; margin: 2.25rem 0 0.5rem; }
+      p, li { margin: 0 0 0.6rem; }
+      ol, ul { padding-left: 1.3rem; margin: 0 0 0.8rem; }
+      a { color: var(--accent); }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .lede { font-size: 1.08rem; color: var(--soft); }
+      .cta { display: inline-block; margin: 1rem 0 0; padding: 0.75rem 1.2rem; background: #fff; color: #141b22; border-radius: 10px; text-decoration: none; font-weight: 500; }
+      .warn { border: 1px solid rgba(255, 138, 93, 0.5); background: rgba(255, 138, 93, 0.1); border-radius: 12px; padding: 0.9rem 1rem; margin: 1.5rem 0 0; color: var(--text); }
+      .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+      table { border-collapse: collapse; width: 100%; min-width: 32rem; font-size: 0.92rem; }
+      th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tr:last-child td { border-bottom: none; }
+      th { color: var(--muted); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      .mono { font-family: "GC Robuto Mono", ui-monospace, monospace; font-size: 0.88em; white-space: nowrap; }
+      footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.86rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SutureSight</h1>
+      <p class="lede">
+        A phone-only practice aid for bench suturing. It draws evenly spaced entry and exit targets over a suture
+        pad, then scores the geometry of the closure you mark afterwards.
+      </p>
+      <a class="cta" href="/">Open the app</a>
+
+      <p class="warn">
+        <strong>Educational prototype.</strong> For suture pads only, never patients. The score is not a validated
+        assessment and should not be used for sign-off, appraisal or any formal skills evaluation.
+      </p>
+
+      <h2>What you need</h2>
+      <ul>
+        <li>A phone held steady above the pad, in landscape, on a stand or clamp.</li>
+        <li>A suture pad lying flat, lit evenly.</li>
+        <li>
+          Something of known width in the same plane as the pad: a bank card (85.6 mm) or the printed
+          <a href="/calibration-card.svg">scale card</a>, printed at 100%.
+        </li>
+      </ul>
+
+      <h2>How a session runs</h2>
+      <ol>
+        <li><strong>Calibrate.</strong> Tap both edges of the card. Check the green 50 mm line against the card's ruler before continuing.</li>
+        <li><strong>Mark the wound.</strong> Tap both ends of the incision, or three to five points along a curved one.</li>
+        <li><strong>Set the guide.</strong> Choose pattern, spacing and bite. Targets appear either side of the wound.</li>
+        <li><strong>Sew.</strong> A timer runs and, with the live camera, hand movement is tracked on the device.</li>
+        <li><strong>Mark your stitches.</strong> Tap the entry and exit point of each stitch you placed.</li>
+        <li><strong>Review.</strong> The scorecard compares your marked stitches with the guide and with your previous session.</li>
+      </ol>
+
+      <h2>How the score is calculated</h2>
+      <p>
+        Five geometry measures are each converted to a band from 0 to 10, falling in a straight line between the
+        two thresholds below.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Measure</th><th>What is measured</th><th>10 / 10 at</th><th>0 / 10 at</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Spacing regularity</td><td>Variation in the gaps between neighbouring stitches (coefficient of variation)</td><td class="mono">≤ 0.05</td><td class="mono">≥ 0.40</td></tr>
+            <tr><td>Bite symmetry</td><td>How far the entry bite and exit bite differ, as a ratio</td><td class="mono">≤ 0.05</td><td class="mono">≥ 0.60</td></tr>
+            <tr><td>Bite consistency</td><td>Spread of bite distances across the closure (standard deviation)</td><td class="mono">≤ 0.3 mm</td><td class="mono">≥ 3 mm</td></tr>
+            <tr><td>Perpendicularity</td><td>Mean angle of each stitch away from a right angle to the wound</td><td class="mono">≤ 3°</td><td class="mono">≥ 30°</td></tr>
+            <tr><td>Deviation from guide</td><td>Mean distance of entry and exit points from their guide targets</td><td class="mono">≤ 0.5 mm</td><td class="mono">≥ 4 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 0.8rem">
+        The overall score is the mean of the five bands multiplied by completion: the number of stitches marked
+        divided by the number of guide targets. Marking half the wound caps the overall score at half. At least
+        three stitches are needed, because spacing regularity is meaningless with fewer.
+      </p>
+      <p>These thresholds are working values chosen for the prototype. They have not been calibrated against expert raters.</p>
+
+      <h2>What it cannot tell you</h2>
+      <ul>
+        <li><strong>It does not see your stitches.</strong> You mark them by tapping, so the score reflects where you tap as well as where you sewed.</li>
+        <li><strong>It is two-dimensional.</strong> Depth of bite, tissue eversion, tension, knot security and tissue handling are not measured.</li>
+        <li><strong>Scale depends on your calibration.</strong> A tilted phone, a card not level with the pad, or an imprecise tap changes every millimetre value.</li>
+        <li><strong>Hand motion figures are estimates</strong> from a general hand-tracking model, not a validated motion analysis. The needle hand is assumed to be the right hand, and the wrist figure is experimental.</li>
+        <li><strong>Trends compare you with yourself</strong> under similar set-ups. Scores are not comparable between people or devices.</li>
+      </ul>
+
+      <h2>Your data</h2>
+      <ul>
+        <li>Camera video is processed on the device and is not uploaded or stored.</li>
+        <li>Sessions (the annotated still, marks and scores) are saved in this browser only. Clearing site data deletes them, and they do not sync between devices.</li>
+        <li>There are no accounts and no analytics.</li>
+        <li>The optional written critique sends one still frame and the scores to a server. It is not enabled on this hosted build.</li>
+        <li>Do not point the camera at patients, clinical areas or anything identifiable.</li>
+      </ul>
+
+      <footer>
+        App design and logic by Nity G, Urology Registrar. © 2026 UroRef Ltd (company no. 17504491). All rights
+        reserved. <a href="mailto:nity@uroref.com">nity@uroref.com</a>
+      </footer>
+    </main>
+  </body>
+</html>
