@@ -71,5 +71,7 @@ Hand edits in this repo are lost on the next build. In source:
 7. `index.html`: viewport, meta, noscript. Keep `404.html` identical.
 8. `public/about.html`; add it to the PWA plugin's precache and to `navigateFallbackDenylist`.
 9. `manifest`: `id`, description, categories. Scale card footer text.
+10. `index.html` and `404.html`: "Looking for UroRef?" link above `#app`, with its small style block.
+11. Service worker: in the PWA plugin, set `workbox.navigateFallbackAllowlist` to `[/^\/(index\.html)?(\?.*)?$/]` in place of the denylist. Without it, anyone who has opened SutureSight gets SutureSight at `/uroref-privacy/` and every other page on this domain.
 
 Asset files were renamed to `index-sr2a.js` and `index-sr2a.css` so installed copies pick up the change through the service worker.

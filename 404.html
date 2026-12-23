@@ -28,8 +28,17 @@
     <title>SutureSight: bench suture practice</title>
     <script type="module" crossorigin src="/assets/index-Bxd-jMrr.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CQl7h9ZP.css">
+    <style>
+      /* UroRef signpost: sits above the app, which fills whatever is left */
+      body { display: flex; flex-direction: column; }
+      #app { flex: 1 1 auto; min-height: 0; height: auto; }
+      .uroref-link { position: relative; z-index: 99999; flex: none; display: block; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: #25313d; color: #fff; font-size: 14px; line-height: 24px; text-align: center; text-decoration: none; }
+      .uroref-link span { color: #38bdf8; text-decoration: underline; }
+      .uroref-link:focus-visible { outline: 2px solid #38bdf8; outline-offset: -2px; }
+    </style>
   <link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
+    <a class="uroref-link" href="https://uroref.com/">Looking for UroRef? <span>Go to uroref.com</span></a>
     <div id="app"></div>
     <noscript>
       <div style="max-width: 34rem; margin: 3rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; color: #fff; line-height: 1.5">
